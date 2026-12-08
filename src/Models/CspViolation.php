@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Asignua\FilamentCspNonce\Models;
 
 use Asignua\FilamentCspNonce\Support\ViolationReport;
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 /**
@@ -22,8 +22,8 @@ use Illuminate\Support\Str;
  * @property string $disposition
  * @property string|null $user_agent
  * @property int $hits
- * @property Carbon $first_seen_at
- * @property Carbon $last_seen_at
+ * @property CarbonInterface $first_seen_at
+ * @property CarbonInterface $last_seen_at
  */
 class CspViolation extends Model
 {
@@ -84,7 +84,7 @@ class CspViolation extends Model
         return self::query()->where('fingerprint', $fingerprint)->firstOrFail();
     }
 
-    private static function bump(string $fingerprint, Carbon $now): int
+    private static function bump(string $fingerprint, CarbonInterface $now): int
     {
         return self::query()->where('fingerprint', $fingerprint)->increment('hits', 1, ['last_seen_at' => $now]);
     }

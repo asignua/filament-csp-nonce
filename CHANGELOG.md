@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.1 - 2026-12-08
+
+- Fix: with `Date::use(CarbonImmutable::class)` in the app, the CSP report endpoint answered 500 and no violation was stored (`CspViolation::bump()` declared `Illuminate\Support\Carbon`). It now takes any `Carbon\CarbonInterface`.
+- The test suite also runs with immutable dates (extra CI step).
+- Upgrading: Composer bump, nothing to change.
+
 ## v1.1.0 - 2026-11-10
 
 - Requires Filament ^5.11.2; replaced deprecated Filament API calls: none needed in code (phpstan deprecation scan clean; constraint raised).
